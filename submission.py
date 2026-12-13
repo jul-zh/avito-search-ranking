@@ -1,4 +1,4 @@
-"""Упаковка официальным скриптом и проверка совпадения с прогнозом."""
+"""Файлы по шаблону задачи и в формате Stepik."""
 
 import base64
 import hashlib
@@ -47,21 +47,16 @@ def verify_pack(path, frame, fingerprint):
         zlib.decompress(base64.b64decode(payload, validate=True)), dtype=dtype
     )
     if header != "BOOTCAMP-TOP10-1" or test_id != fingerprint:
-        raise ValueError("Упаковка относится к другому набору кандидатов")
+        raise ValueError("Файл Stepik относится к другому набору кандидатов")
     if (
         not np.array_equal(decoded, expected)
         or len(decoded) != np.minimum(sizes, 10).sum()
     ):
-        raise ValueError("Распакованный топ-10 отличается от ранжирования CSV")
-    return {
-        "pairs": len(frame),
-        "searches": len(sizes),
-        "top_items": len(decoded),
-    }
+        raise ValueError("Топ-10 для Stepik отличается от порядка в CSV")
 
 
 def write_submission(archive_path, output, keys, scores):
-    """Сохраняет CSV по шаблону, упаковывает его и сверяет каждую позицию."""
+    """Сохраняет CSV и готовит файл для отправки в Stepik."""
     output.mkdir(parents=True, exist_ok=True)
     csv_path = output / "submission.csv"
     top10_path = output / "submission-top10.txt"
@@ -110,10 +105,5 @@ def write_submission(archive_path, output, keys, scores):
     persisted = pd.read_csv(
         csv_path, dtype=dtype, float_precision="round_trip"
     )
-    facts = verify_pack(top10_path, persisted, fingerprint)
-    return {
-        **facts,
-        "csv": csv_path.as_posix(),
-        "packed": top10_path.as_posix(),
-        "sha256": hashlib.sha256(top10_path.read_bytes()).hexdigest(),
-    }
+    verify_pack(top10_path, persisted, fingerprint)
+    return top10_path

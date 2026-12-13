@@ -16,7 +16,7 @@
 
 1. Подготовьте окружение с Python версий с 3.10 по 3.12. На Linux LightGBM использует OpenMP.
 2. Положите исходный архив задания в `data/DS Bootcamp Classic ML + LLM 27w1.zip`.
-   Распаковывать его заранее не требуется.
+   Ноутбук читает архив напрямую.
 3. Установите зависимости, откройте ноутбук из корня репозитория и выполните
    **Run All**. Первый запуск строит кэш и обучает модели на CPU.
 
@@ -28,10 +28,8 @@ mkdir -p data
 python -m jupyterlab solution.ipynb
 ```
 
-Результаты появятся в `artifacts/submission.csv` и
-`artifacts/submission-top10.txt`. Ноутбук проверяет полный набор тестовых пар,
-состав и порядок топ‑10, а также SHA‑256 посылки 05. Архив, кэш и прогнозы
-хранятся локально.
+Для отправки в Stepik используйте `artifacts/submission-top10.txt`.
+Полный прогноз доступен в `artifacts/submission.csv`.
 
 ## Служебный код
 
@@ -39,4 +37,4 @@ python -m jupyterlab solution.ipynb
 | --- | --- |
 | [features.py](features.py) | Чтение архива, текстовые признаки, агрегаты показов и кэш. |
 | [metrics.py](metrics.py) | NDCG@10, разрешение равных скоров и парный бутстрэп. |
-| [submission.py](submission.py) | CSV по официальному шаблону, упаковка и контрольная распаковка. |
+| [submission.py](submission.py) | CSV по официальному шаблону и файл для Stepik. |
