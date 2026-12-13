@@ -1,0 +1,11 @@
+.cache/
+artifacts/
+data/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.zip
+*.csv
+*.csv.gz
+*.parquet
+.DS_Store
